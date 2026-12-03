@@ -1,0 +1,381 @@
+[
+ {
+  "id": 1,
+  "name": "Casa Verde Boarding House",
+  "location": "Los Baños, Laguna",
+  "address": "12 Lopez Ave., Batong Malake, Los Baños, Laguna",
+  "price": 2800,
+  "roomType": "Shared (4 pax)",
+  "slots": 3,
+  "rating": 4.6,
+  "amenities": [
+   "Wi-Fi",
+   "Study area",
+   "Shared kitchen",
+   "CCTV"
+  ],
+  "inclusions": [
+   "Water",
+   "Bed & mattress",
+   "Cabinet"
+  ],
+  "rules": [
+   "Curfew: 10:00 PM",
+   "No overnight guests",
+   "No smoking inside",
+   "Keep common areas clean"
+  ],
+  "description": "A quiet, student-friendly boarding house a short walk from the university gate. Bright rooms, a shared study area, and a caring landlady.",
+  "owner": {
+   "name": "Mrs. Teresita Reyes",
+   "phone": "0917 000 0001",
+   "email": "casaverde@example.com"
+  },
+  "images": [
+   "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=70"
+  ],
+  "reviews": [
+   {
+    "name": "Mika D.",
+    "rating": 5,
+    "text": "Very clean and quiet. Perfect for studying."
+   },
+   {
+    "name": "Paolo S.",
+    "rating": 4,
+    "text": "Good value, Wi-Fi is sometimes slow at night."
+   }
+  ],
+  "map": {
+   "lat": 14.1699,
+   "lng": 121.243
+  }
+ },
+ {
+  "id": 2,
+  "name": "Bay Lakeview Rooms",
+  "location": "Bay, Laguna",
+  "address": "45 Rizal St., Poblacion, Bay, Laguna",
+  "price": 2200,
+  "roomType": "Single room",
+  "slots": 2,
+  "rating": 4.3,
+  "amenities": [
+   "Wi-Fi",
+   "Own CR",
+   "Parking"
+  ],
+  "inclusions": [
+   "Water",
+   "Electric fan"
+  ],
+  "rules": [
+   "Curfew: 11:00 PM",
+   "No pets",
+   "Visitors allowed until 8:00 PM"
+  ],
+  "description": "Simple, affordable single rooms near the town center, markets, and jeepney terminal. Good for workers and commuters.",
+  "owner": {
+   "name": "Mr. Ramon Bautista",
+   "phone": "0917 000 0002",
+   "email": "baylakeview@example.com"
+  },
+  "images": [
+   "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=70"
+  ],
+  "reviews": [
+   {
+    "name": "Jenny L.",
+    "rating": 4,
+    "text": "Near everything. Landlord is approachable."
+   },
+   {
+    "name": "Carlo M.",
+    "rating": 5,
+    "text": "Private room at a fair price."
+   }
+  ],
+  "map": {
+   "lat": 14.1814,
+   "lng": 121.2837
+  }
+ },
+ {
+  "id": 3,
+  "name": "Mabini Residences",
+  "location": "Calamba, Laguna",
+  "address": "8 Mabini St., Real, Calamba, Laguna",
+  "price": 3500,
+  "roomType": "Double room (2 pax)",
+  "slots": 4,
+  "rating": 4.8,
+  "amenities": [
+   "Wi-Fi",
+   "Air conditioning",
+   "Laundry area",
+   "CCTV",
+   "Parking"
+  ],
+  "inclusions": [
+   "Water",
+   "Wi-Fi",
+   "Bed & mattress",
+   "Cabinet"
+  ],
+  "rules": [
+   "Curfew: 12:00 MN",
+   "No smoking",
+   "No loud music after 9:00 PM"
+  ],
+  "description": "Modern, well-kept rooms with air conditioning and a laundry area. Close to malls and the highway for easy commuting.",
+  "owner": {
+   "name": "Ms. Grace Villanueva",
+   "phone": "0917 000 0003",
+   "email": "mabini@example.com"
+  },
+  "images": [
+   "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=70"
+  ],
+  "reviews": [
+   {
+    "name": "Anna R.",
+    "rating": 5,
+    "text": "Worth the price. Clean and safe."
+   },
+   {
+    "name": "Joel T.",
+    "rating": 5,
+    "text": "AC rooms and very responsive owner."
+   }
+  ],
+  "map": {
+   "lat": 14.2117,
+   "lng": 121.1653
+  }
+ },
+ {
+  "id": 4,
+  "name": "Sta. Rosa Student Haven",
+  "location": "Santa Rosa, Laguna",
+  "address": "23 Tagaytay Rd., Balibago, Santa Rosa, Laguna",
+  "price": 3000,
+  "roomType": "Shared (3 pax)",
+  "slots": 0,
+  "rating": 4.4,
+  "amenities": [
+   "Wi-Fi",
+   "Shared kitchen",
+   "Study area"
+  ],
+  "inclusions": [
+   "Water",
+   "Electricity (up to 100 kWh)"
+  ],
+  "rules": [
+   "Curfew: 10:30 PM",
+   "No overnight guests",
+   "Clean as you go"
+  ],
+  "description": "A homey boarding house popular with students and call-center workers. Currently full, so check again soon.",
+  "owner": {
+   "name": "Mrs. Linda Cruz",
+   "phone": "0917 000 0004",
+   "email": "starosahaven@example.com"
+  },
+  "images": [
+   "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=70"
+  ],
+  "reviews": [
+   {
+    "name": "Rica P.",
+    "rating": 4,
+    "text": "Friendly housemates, decent kitchen."
+   },
+   {
+    "name": "Dan K.",
+    "rating": 5,
+    "text": "Great location near work."
+   }
+  ],
+  "map": {
+   "lat": 14.3122,
+   "lng": 121.1114
+  }
+ },
+ {
+  "id": 5,
+  "name": "San Pablo Garden Dorm",
+  "location": "San Pablo, Laguna",
+  "address": "77 Maharlika Hwy., Del Remedio, San Pablo, Laguna",
+  "price": 1900,
+  "roomType": "Bed space (6 pax)",
+  "slots": 6,
+  "rating": 4.1,
+  "amenities": [
+   "Wi-Fi",
+   "Shared CR",
+   "Garden"
+  ],
+  "inclusions": [
+   "Water",
+   "Bed frame"
+  ],
+  "rules": [
+   "Curfew: 9:30 PM",
+   "Ladies only",
+   "No cooking in rooms"
+  ],
+  "description": "The most budget-friendly option: an all-female dorm with a small garden and a friendly caretaker on site.",
+  "owner": {
+   "name": "Mrs. Nena Aquino",
+   "phone": "0917 000 0005",
+   "email": "sanpablodorm@example.com"
+  },
+  "images": [
+   "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=70"
+  ],
+  "reviews": [
+   {
+    "name": "Shane V.",
+    "rating": 4,
+    "text": "Cheap and safe, but a bit crowded."
+   },
+   {
+    "name": "Bea C.",
+    "rating": 4,
+    "text": "Caretaker is very kind."
+   }
+  ],
+  "map": {
+   "lat": 14.0683,
+   "lng": 121.3252
+  }
+ },
+ {
+  "id": 6,
+  "name": "Pioneer Executive Rooms",
+  "location": "Calamba, Laguna",
+  "address": "5 Pioneer Ave., Parian, Calamba, Laguna",
+  "price": 4500,
+  "roomType": "Studio (1 pax)",
+  "slots": 1,
+  "rating": 4.9,
+  "amenities": [
+   "Wi-Fi",
+   "Air conditioning",
+   "Own CR",
+   "Mini kitchen",
+   "CCTV",
+   "Parking"
+  ],
+  "inclusions": [
+   "Water",
+   "Wi-Fi",
+   "Furnished",
+   "Cable TV"
+  ],
+  "rules": [
+   "No smoking",
+   "Quiet hours: 10:00 PM – 6:00 AM",
+   "One month deposit"
+  ],
+  "description": "Fully furnished studio rooms for working professionals who want privacy and comfort, with a mini kitchen and own bathroom.",
+  "owner": {
+   "name": "Mr. Alvin Mercado",
+   "phone": "0917 000 0006",
+   "email": "pioneer@example.com"
+  },
+  "images": [
+   "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=70"
+  ],
+  "reviews": [
+   {
+    "name": "Kim A.",
+    "rating": 5,
+    "text": "Feels like a small apartment. Excellent."
+   },
+   {
+    "name": "Rey G.",
+    "rating": 5,
+    "text": "Quiet and secure. Highly recommend."
+   }
+  ],
+  "map": {
+   "lat": 14.2056,
+   "lng": 121.156
+  }
+ },
+ {
+  "id": 7,
+  "name": "Calauan Homestay Boarding House",
+  "location": "Calauan, Laguna",
+  "address": "31 San Antonio St., Poblacion, Calauan, Laguna",
+  "price": 2400,
+  "roomType": "Shared (2 pax)",
+  "slots": 3,
+  "rating": 4.5,
+  "amenities": [
+   "Wi-Fi",
+   "Own CR",
+   "Shared kitchen",
+   "CCTV"
+  ],
+  "inclusions": [
+   "Water",
+   "Bed & mattress",
+   "Cabinet"
+  ],
+  "rules": [
+   "Curfew: 10:00 PM",
+   "No overnight guests",
+   "No smoking inside",
+   "Keep the kitchen clean"
+  ],
+  "description": "A peaceful, family-run boarding house near the Calauan town proper, close to the public market, church, and jeepney routes to Los Baños and Calamba.",
+  "owner": {
+   "name": "Mrs. Rosario Dimaculangan",
+   "phone": "0917 000 0007",
+   "email": "calauanhomestay@example.com"
+  },
+  "images": [
+   "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=70"
+  ],
+  "reviews": [
+   {
+    "name": "Liza M.",
+    "rating": 5,
+    "text": "Quiet area and very accommodating owner."
+   },
+   {
+    "name": "Mark J.",
+    "rating": 4,
+    "text": "Affordable and near the market."
+   }
+  ],
+  "map": {
+   "lat": 14.1475,
+   "lng": 121.3153
+  }
+ }
+]
