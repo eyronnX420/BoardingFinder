@@ -22,12 +22,9 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
-
 # Local database files
 /database/*.sqlite
-/database/*.sqlite3
-/database/*.db
+/database/*.sqlite-*
 
-# Ignore all environment variations
-.env.*
-!.env.example
+# Backup files
+*.bak

@@ -6,12 +6,7 @@
     <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> A simpler way to find a place to stay</span>
     <h1>Find a place that feels<br class="desktop-break"> closer to home.</h1>
     <p>Discover boarding houses near your school or workplace. Compare monthly rates, amenities, available slots, and locations in one place.</p>
-    <form class="search-bar" method="GET" action="{{ route('listings.index') }}">
-      <label class="sr-only" for="homeSearch">Search by name or location</label>
-      <i class="fa-solid fa-magnifying-glass search-icon"></i>
-      <input id="homeSearch" name="q" type="search" placeholder="Search a town, barangay, or boarding house...">
-      <button class="btn" type="submit">Find a place <i class="fa-solid fa-arrow-right"></i></button>
-    </form>
+    <a class="btn" href="{{ route('listings.index') }}">Find a place <i class="fa-solid fa-arrow-right"></i></a>
     <div class="hero-trust"><span><i class="fa-solid fa-check"></i> Compare prices</span><span><i class="fa-solid fa-check"></i> Check availability</span><span><i class="fa-solid fa-check"></i> View locations</span></div>
   </div>
 </header>
@@ -36,9 +31,9 @@
     @if($locations->isNotEmpty())
       <div class="loc-grid">
         @foreach($locations as $loc)
-          <a class="loc-card" href="{{ route('listings.index', ['location' => $loc->location]) }}">
+          <a class="loc-card" href="{{ route('listings.index', ['location' => $loc->municipality]) }}">
             <span class="loc-card-icon"><i class="fa-solid fa-location-dot"></i></span>
-            <h3>{{ $loc->location }}</h3>
+            <h3>{{ $loc->municipality }}</h3>
             <span>{{ $loc->total }} boarding house{{ $loc->total === 1 ? '' : 's' }}</span>
           </a>
         @endforeach

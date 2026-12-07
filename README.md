@@ -1,6 +1,6 @@
 # BoardingFinder — Local Boarding House Locator System
 
-BoardingFinder is a Laravel-based website for discovering and comparing boarding houses. Visitors can browse listings without signing in, search by location and budget, view property details, and open map locations when accurate coordinates are available. An administrator can maintain listings and property photos.
+BoardingFinder is a Laravel-based website for discovering and comparing boarding houses. Visitors can browse listings without signing in, search by location and budget, view property details, and open map locations when accurate coordinates are available. Renter accounts can submit rental applications, owners can manage only their own property listings and review applications, and administrators can monitor and moderate listings.
 
 ## Technology
 
@@ -53,21 +53,17 @@ The seeder creates these local demonstration accounts:
 | Role | Email | Password |
 |---|---|---|
 | Administrator | `admin@example.com` | `password` |
-| Regular account | `user@example.com` | `password` |
+| Renter | `user@example.com` | `password` |
+| Boarding house owner | `owner@example.com` | `Owner12345!` |
 
-Change the demo administrator credentials in your local `.env` before using real property information:
-
-## Demo accounts
-
-The database seeder creates a local administrator account using credentials configured in your own `.env` file.
-
-Before running `php artisan migrate --seed`, add these variables to your local `.env` file:
+Change the demo administrator and owner credentials in your local `.env` before using real property information:
 
 ```env
 DEMO_ADMIN_EMAIL=your-admin-email@example.com
-DEMO_ADMIN_PASSWORD=your-strong-password
-DEMO_USER_EMAIL=your-user-email@example.com
-DEMO_USER_PASSWORD=your-other-strong-password
+DEMO_ADMIN_PASSWORD=use-a-strong-password-here
+DEMO_OWNER_EMAIL=your-owner-email@example.com
+DEMO_OWNER_PASSWORD=use-a-strong-owner-password
+```
 
 Then run `php artisan db:seed` if you want to create the configured demo administrator. The seeder does not duplicate the sample accounts or sample listings when it is run again. Re-running `db:seed` resets the configured demo administrator password to the value in `.env`.
 
@@ -75,23 +71,41 @@ Then run `php artisan db:seed` if you want to create the configured demo adminis
 
 ### Public visitor pages
 
-- Homepage with search and featured listings
-- Boarding house directory with keyword, location, room type, price, available-slot, and sorting filters
+- Homepage with a Find a Place link and featured listings
+- Boarding house directory limited to San Pablo, Calauan, Los Baños, and Bay
+- Keyword, municipality, barangay, room type, price, available-slot, and sorting filters
 - Paginated listing results
-- Interactive map showing matching listings that have verified latitude/longitude values
+- Interactive map with a highlighted PUP Calauan Campus reference marker and matching boarding-house pins
 - Property detail page with photos, amenities, inclusions, house rules, ratings/reviews, and owner contact information
 - Open map directions in Google Maps
 
+### Renter accounts
+
+- Register as a renter/student
+- Submit a rental application with name, contact number, preferred move-in date, and optional message
+- Track pending, approved, and rejected applications
+
+### Boarding house owner accounts
+
+- Register as a boarding house owner with a contact number
+- Owner dashboard showing only the owner’s own listings
+- Create, edit, and delete only properties linked to the signed-in owner account
+- Upload and remove property photos
+- Review rental applications and approve or reject them
+- Available slots decrease only when an application is approved; pending applications do not reserve a slot
+
 ### Administrator pages
 
-- Admin login
-- Dashboard with listing, slot, full-property, and average-price summaries
-- Search and pagination for property listings
-- Add, edit, and delete boarding house listings
-- Upload and remove property photos
-- Optional map coordinates; the system does not guess a map location when coordinates are missing
+- Admin login and dashboard summaries
+- Search and review listings across the system
+- Edit or remove listing information and photos for moderation
+- Admin accounts cannot register through the public registration form
 
-Only users with `is_admin = true` can access the `/admin` pages. Public visitors do not need an account to browse.
+Only administrators can access `/admin`, and owners can manage only their own listings under `/owner`. Public visitors can browse without signing in.
+
+## Geographic coverage and campus reference
+
+The public directory is limited to San Pablo, Calauan, Los Baños, and Bay in Laguna. The map prominently marks PUP Calauan Campus in Barangay Kanluran as a geographic reference point; this is not a boarding-house location. The campus address is listed by PUP at https://www.pup.edu.ph/calauan/contactinfo. The map coordinate reference is 14.14810195, 121.3119607, as listed in the EDCOM II campus dataset: https://edcom2.gov.ph/media/2025/01/11_ALMADEN-Economics-of-Satellite-Campuses.pdf.
 
 ## Property photos and maps
 
@@ -138,7 +152,7 @@ php artisan serve
 
 - `routes/web.php` — public, authentication, and admin routes
 - `app/Http/Controllers/` — homepage, listing, authentication, and admin logic
-- `app/Http/Middleware/EnsureAdmin.php` — administrator-only access control
+- `app/Http/Middleware/EnsureAdmin.php` and `EnsureOwner.php` — role access control
 - `app/Models/` — users, listings, images, and reviews
 - `database/migrations/` — database structure
 - `database/seeders/` — demo accounts and sample boarding houses
@@ -153,6 +167,6 @@ Run the feature tests with:
 php artisan test
 ```
 
-The tests cover public browsing, listing filters, administrator access control, and creating a listing.
+The tests cover public browsing, listing filters, administrator and owner access control, listing management, and rental applications.
 
 > **Demo-data note:** All seeded properties, owner contact details, ratings, and reviews are fictional demonstration data. Replace them with information gathered and verified with real property owners before any real-world use.

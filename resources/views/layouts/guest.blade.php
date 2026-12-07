@@ -1,133 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#173D3A">
-    <title>@yield('title') | BoardingFinder</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F2A44">
+  <title>@yield('title') | BoardingFinder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body class="login-page">
-
-    <main class="auth-shell">
-
-        <!-- LEFT: LOGIN / REGISTER -->
-        <section class="auth-form-panel">
-
-            <div class="auth-form-content">
-
-                <a class="logo auth-logo" href="{{ route('home') }}">
-                    <i class="fa-solid fa-house-chimney"></i>
-                    BoardingFinder
-                </a>
-
-                <div class="auth-form-inner">
-                    @yield('content')
-                </div>
-
-                <div class="auth-card-decoration" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                </div>
-
-            </div>
-
-            <p class="auth-form-footer">
-                © {{ date('Y') }} BoardingFinder. All rights reserved.
-            </p>
-
-        </section>
-
-        <!-- RIGHT: DECORATIVE PANEL -->
-        <aside class="auth-visual-panel">
-
-            <a class="auth-visual-back" href="{{ route('home') }}">
-                <i class="fa-solid fa-arrow-left"></i>
-                Back to website
-            </a>
-
-            <div class="visual-orb visual-orb-one"></div>
-            <div class="visual-orb visual-orb-two"></div>
-
-            <div class="auth-visual-content">
-
-                <span class="visual-eyebrow">
-                    <i class="fa-solid fa-location-dot"></i>
-                    FIND YOUR PLACE
-                </span>
-
-                <h2>
-                    Your next home
-                    <span>is closer than you think.</span>
-                </h2>
-
-                <p>
-                    Discover comfortable and affordable boarding houses
-                    that fit your lifestyle, location, and budget.
-                </p>
-
-                <div class="visual-house">
-                    <div class="house-icon">
-                        <i class="fa-solid fa-house-chimney"></i>
-                    </div>
-
-                    <div>
-                        <strong>Find a place to call home</strong>
-                        <span>Explore boarding houses with ease.</span>
-                    </div>
-
-                    <i class="fa-solid fa-arrow-up-right-from-square visual-arrow"></i>
-                </div>
-
-                <div class="visual-feature">
-                    <div class="feature-icon">
-                        <i class="fa-solid fa-map-location-dot"></i>
-                    </div>
-                    <div>
-                        <strong>Explore different locations</strong>
-                        <span>Find a place that feels right for you.</span>
-                    </div>
-                </div>
-
-
-            </div>
-
-            <div class="auth-visual-footer">
-                A better way to find a place to call home.
-            </div>
-
-        </aside>
-
-    </main>
-
-    <script>
-        document.querySelectorAll('.password-toggle').forEach((toggle) => {
-            toggle.addEventListener('click', () => {
-                const targetId = toggle.dataset.target || 'password';
-                const passwordInput = document.getElementById(targetId);
-
-                if (!passwordInput) return;
-
-                const showPassword = passwordInput.type === 'password';
-                passwordInput.type = showPassword ? 'text' : 'password';
-
-                toggle.setAttribute(
-                    'aria-label',
-                    showPassword ? 'Hide password' : 'Show password'
-                );
-
-                toggle.setAttribute('aria-pressed', String(showPassword));
-
-                toggle.innerHTML = showPassword
-                    ? '<i class="fa-regular fa-eye-slash"></i>'
-                    : '<i class="fa-regular fa-eye"></i>';
-            });
-        });
-    </script>
-
+  <a class="auth-back" href="{{ route('home') }}"><i class="fa-solid fa-arrow-left"></i> Back to BoardingFinder</a>
+  <main class="auth-shell">
+    <section class="auth-main">
+      <a class="logo auth-logo" href="{{ route('home') }}"><i class="fa-solid fa-house-chimney"></i>BoardingFinder</a>
+      <div class="auth-content">@yield('content')</div>
+      <p class="auth-footnote">© {{ date('Y') }} BoardingFinder · Local Boarding House Locator</p>
+    </section>
+    <aside class="auth-aside">
+      <div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div>
+      <div class="auth-aside-content">
+        <span class="auth-kicker"><i class="fa-solid fa-location-dot"></i> YOUR NEXT PLACE STARTS HERE</span>
+        <h2>Find a place<br>closer to <em>home.</em></h2>
+        <p>Explore boarding houses around Calauan, San Pablo, Los Baños, and Bay.</p>
+        <div class="auth-feature"><span><i class="fa-solid fa-map-location-dot"></i></span><div><strong>Explore local places</strong><small>Browse by municipality and barangay</small></div></div>
+        <div class="auth-feature"><span><i class="fa-solid fa-house-user"></i></span><div><strong>For renters and owners</strong><small>Find a room or manage your property</small></div></div>
+        <div class="auth-campus"><i class="fa-solid fa-graduation-cap"></i><span>Campus reference</span><strong>PUP Calauan Campus</strong><small>Barangay Kanluran, Calauan</small></div>
+      </div>
+      <div class="auth-aside-bottom">BOARDINGFINDER <span>•</span> LAGUNA, PHILIPPINES</div>
+    </aside>
+  </main>
+  <script>
+    document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        button.innerHTML = show ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+      });
+    });
+  </script>
 </body>
 </html>

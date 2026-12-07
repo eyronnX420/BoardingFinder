@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Listing;
+use App\Models\RentalApplication;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -16,6 +17,8 @@ class BoardingFinderTest extends TestCase
         return Listing::create(array_merge([
             'name' => 'Sample Boarding House',
             'location' => 'Bay, Laguna',
+            'municipality' => 'Bay',
+            'barangay' => 'Poblacion',
             'address' => 'Sample Street, Bay, Laguna',
             'price' => 3500,
             'room_type' => 'Shared room',
@@ -80,43 +83,67 @@ class BoardingFinderTest extends TestCase
             'email' => 'member@example.test',
             'password' => 'correct-horse-battery',
             'password_confirmation' => 'correct-horse-battery',
+            'account_type' => 'renter',
             'is_admin' => true,
         ])->assertRedirect(route('login'));
 
         $this->assertDatabaseHas('users', [
             'email' => 'member@example.test',
             'is_admin' => false,
+            'role' => 'renter',
         ]);
     }
 
-    public function test_admin_can_create_a_boarding_house_listing(): void
+    public function test_owner_can_create_a_boarding_house_listing(): void
     {
-        $admin = User::factory()->create(['is_admin' => true]);
+        $owner = User::factory()->create(['role' => 'owner', 'phone' => '09170000001']);
 
-        $response = $this->actingAs($admin)->post(route('admin.listings.store'), [
+        $response = $this->actingAs($owner)->post(route('owner.listings.store'), [
             'name' => 'New Test Boarding House',
-            'location' => 'Calauan, Laguna',
+            'municipality' => 'Calauan',
+            'barangay' => 'Poblacion',
             'address' => 'Test Address, Calauan, Laguna',
             'price' => 3200,
             'room_type' => 'Shared room',
             'slots' => 3,
-            'rating' => 0,
             'description' => 'A newly added test property.',
-            'owner_name' => 'Test Owner',
-            'owner_phone' => '09170000001',
-            'owner_email' => 'test-owner@example.test',
-            'amenities' => "Wi-Fi, Study area",
-            'inclusions' => "Water",
+            'amenities' => 'Wi-Fi, Study area',
+            'inclusions' => 'Water',
             'rules' => "No smoking\nKeep the room clean",
-            // Coordinates are optional when the precise property pin is not known.
         ]);
 
-        $response->assertRedirect(route('admin.dashboard'));
+        $response->assertRedirect(route('owner.dashboard'));
         $this->assertDatabaseHas('listings', [
             'name' => 'New Test Boarding House',
-            'location' => 'Calauan, Laguna',
+            'municipality' => 'Calauan',
+            'owner_user_id' => $owner->id,
             'lat' => null,
             'lng' => null,
         ]);
     }
+    public function test_renter_application_stays_pending_until_owner_approves_and_then_reduces_slots(): void
+    {
+        $owner = User::factory()->create(['role' => 'owner', 'phone' => '09170000001']);
+        $renter = User::factory()->create(['role' => 'renter']);
+        $listing = $this->listing(['owner_user_id' => $owner->id, 'slots' => 2]);
+
+        $this->actingAs($renter)->post(route('applications.store', $listing), [
+            'full_name' => $renter->name,
+            'contact_number' => '09170000002',
+            'preferred_move_in' => now()->addDay()->toDateString(),
+            'message' => 'I would like to ask about the room.',
+        ])->assertRedirect();
+
+        $application = RentalApplication::firstOrFail();
+        $this->assertSame('pending', $application->status);
+        $this->assertDatabaseHas('listings', ['id' => $listing->id, 'slots' => 2]);
+
+        $this->actingAs($owner)->patch(route('owner.applications.update', $application), [
+            'status' => 'approved',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('rental_applications', ['id' => $application->id, 'status' => 'approved']);
+        $this->assertDatabaseHas('listings', ['id' => $listing->id, 'slots' => 1]);
+    }
+
 }

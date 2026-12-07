@@ -23,9 +23,15 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return Auth::user()->is_admin
-            ? redirect()->intended(route('admin.dashboard'))
-            : redirect()->intended(route('home'));
+        if (Auth::user()->is_admin || Auth::user()->role === 'admin') {
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
+        if (Auth::user()->role === 'owner') {
+            return redirect()->intended(route('owner.dashboard'));
+        }
+
+        return redirect()->intended(route('home'));
     }
 
     public function showRegister() { return view('auth.register'); }
@@ -36,9 +42,17 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
+            'account_type' => 'required|in:renter,owner',
+            'phone' => 'required_if:account_type,owner|nullable|string|max:50',
         ]);
 
-        User::create($data);
+        User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'phone' => $data['phone'] ?? null,
+            'password' => $data['password'],
+            'role' => $data['account_type'],
+        ]);
 
         return redirect()->route('login')->with('status', 'Account created. Please log in.');
     }
