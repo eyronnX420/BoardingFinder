@@ -12,31 +12,34 @@ class DatabaseSeeder extends Seeder
         $configuredAdminEmail = env('DEMO_ADMIN_EMAIL');
         $admin = $configuredAdminEmail
             ? User::firstOrNew(['email' => $configuredAdminEmail])
-            : (User::where('is_admin', true)->first() ?? User::firstOrNew(['email' => 'admin@example.com']));
+            : (User::where('role', 'admin')->first() ?? User::firstOrNew(['email' => 'admin@example.com']));
 
+        // The password is set only when the admin account is first created.
         $isNewAdmin = ! $admin->exists;
         $admin->forceFill([
             'name' => $admin->name ?: 'BoardingFinder Admin',
             'role' => 'admin',
-            'is_admin' => true,
+            'email_verified_at' => $admin->email_verified_at ?? now(),
             ...($isNewAdmin ? ['password' => env('DEMO_ADMIN_PASSWORD', 'password')] : []),
         ])->save();
 
-        User::firstOrCreate(
+        $renter = User::firstOrCreate(
             ['email' => 'user@example.com'],
-            ['name' => 'Demo Renter', 'password' => 'password', 'role' => 'renter', 'is_admin' => false]
+            ['name' => 'Demo Renter', 'password' => 'password', 'role' => 'renter']
         );
+        $renter->forceFill(['email_verified_at' => $renter->email_verified_at ?? now()])->save();
 
-        User::firstOrCreate(
+        $owner = User::firstOrCreate(
             ['email' => env('DEMO_OWNER_EMAIL', 'owner@example.com')],
             [
                 'name' => 'Demo Boarding House Owner',
                 'phone' => '09170000000',
                 'password' => env('DEMO_OWNER_PASSWORD', 'Owner12345!'),
                 'role' => 'owner',
-                'is_admin' => false,
             ]
         );
+        // Demo owner is pre-approved so the sample listings can be managed right away.
+        $owner->forceFill(['owner_status' => 'approved', 'email_verified_at' => $owner->email_verified_at ?? now()])->save();
 
         $this->call(ListingSeeder::class);
     }

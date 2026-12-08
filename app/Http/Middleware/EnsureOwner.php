@@ -10,7 +10,15 @@ class EnsureOwner
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->role === 'owner' && ! $request->user()?->is_admin, 403, 'Owners only.');
+        $user = $request->user();
+
+        abort_unless($user?->isOwner(), 403, 'Owners only.');
+
+        if (! $user->isApprovedOwner()) {
+            abort(403, $user->owner_status === 'rejected'
+                ? 'Your owner account was not approved. Please contact the administrator.'
+                : 'Your owner account is waiting for administrator approval.');
+        }
 
         return $next($request);
     }

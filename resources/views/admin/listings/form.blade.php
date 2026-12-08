@@ -1,22 +1,24 @@
 @extends('layouts.app')
-@section('title', ($listing->exists ? 'Edit' : 'Add').' Listing | BoardingFinder')
+@section('title', 'Edit Listing | BoardingFinder')
 @section('content')
 <main class="container" style="padding-top:20px">
   <a class="back" href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-arrow-left"></i> Back to dashboard</a>
   <div class="panel admin-form">
-    <h2>{{ $listing->exists ? 'Edit boarding house' : 'Add a boarding house' }}</h2>
+    <h2>Edit boarding house</h2>
     <p class="note">Enter accurate details so visitors can compare this property with other options.</p>
     @if($errors->any())<div class="form-error" role="alert"><strong>Please check these fields:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
-    <form method="POST" enctype="multipart/form-data" action="{{ $listing->exists ? route('admin.listings.update', $listing) : route('admin.listings.store') }}">
-      @csrf @if($listing->exists) @method('PUT') @endif
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.listings.update', $listing) }}">
+      @csrf @method('PUT')
       <div class="form-grid">
         <div class="field span2"><label>Boarding house name *</label><input name="name" value="{{ old('name', $listing->name) }}" required></div>
-        <div class="field"><label>Location (town/city) *</label><input name="location" value="{{ old('location', $listing->location) }}" required placeholder="e.g. Calauan, Laguna"></div>
+        @php $currentTown = old('municipality', $listing->municipality ?: trim(str_replace(', Laguna', '', (string) $listing->location))); @endphp
+        <div class="field"><label>Municipality *</label><select name="municipality" required><option value="">Choose municipality</option>@foreach($municipalities as $municipality)<option value="{{ $municipality }}" @selected($currentTown === $municipality)>{{ $municipality }}</option>@endforeach</select></div>
+        <div class="field"><label>Barangay *</label><input name="barangay" value="{{ old('barangay', $listing->barangay) }}" required placeholder="Enter actual barangay"></div>
         <div class="field"><label>Room type *</label><input name="room_type" value="{{ old('room_type', $listing->room_type) }}" required placeholder="e.g. Shared (2 pax)"></div>
         <div class="field span2"><label>Full address *</label><input name="address" value="{{ old('address', $listing->address) }}" required></div>
         <div class="field"><label>Monthly price (₱) *</label><input name="price" type="number" min="0" value="{{ old('price', $listing->price) }}" required></div>
         <div class="field"><label>Available slots *</label><input name="slots" type="number" min="0" value="{{ old('slots', $listing->slots) }}" required></div>
-        <div class="field"><label>Rating (0 to 5)</label><input name="rating" type="number" min="0" max="5" step="0.1" value="{{ old('rating', $listing->rating) }}"></div>
+        <div class="field"><label>Rating</label><input value="{{ number_format($listing->rating, 1) }} (from renter reviews)" disabled></div>
         <div class="field"><label>Owner name *</label><input name="owner_name" value="{{ old('owner_name', $listing->owner_name) }}" required></div>
         <div class="field"><label>Owner phone *</label><input name="owner_phone" value="{{ old('owner_phone', $listing->owner_phone) }}" required></div>
         <div class="field"><label>Owner email</label><input name="owner_email" type="email" value="{{ old('owner_email', $listing->owner_email) }}"></div>

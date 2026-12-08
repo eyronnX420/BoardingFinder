@@ -9,7 +9,7 @@ class ApplicationMessageController extends Controller
 {
     public function ownerIndex(Request $request)
     {
-        abort_unless($request->user()->role === 'owner', 403);
+        abort_unless($request->user()->isApprovedOwner(), 403);
 
         $applications = RentalApplication::whereHas('listing', function ($query) use ($request) {
             $query->where('owner_user_id', $request->user()->id);
@@ -24,12 +24,15 @@ class ApplicationMessageController extends Controller
 
     public function show(Request $request, RentalApplication $application)
     {
-        $this->authorizeConversation($request, $application);
+        $this->authorizeConversation($request, $application, allowAdmin: true);
 
-        $application->messages()
-            ->where('sender_id', '!=', $request->user()->id)
-            ->whereNull('read_at')
-            ->update(['read_at' => now()]);
+        // Administrators only read; they must not mark messages as read for the real recipient.
+        if (! $request->user()->isAdmin()) {
+            $application->messages()
+                ->where('sender_id', '!=', $request->user()->id)
+                ->whereNull('read_at')
+                ->update(['read_at' => now()]);
+        }
 
         $application->load(['listing', 'applicant', 'messages.sender']);
 
@@ -54,16 +57,17 @@ class ApplicationMessageController extends Controller
 
     private function authorizeConversation(
         Request $request,
-        RentalApplication $application
+        RentalApplication $application,
+        bool $allowAdmin = false
     ): void {
         $user = $request->user();
 
-        $isRenter = $application->user_id === $user->id
+        $isRenter = (int) $application->user_id === (int) $user->id
             && $user->role === 'renter';
 
-        $isOwner = $user->role === 'owner'
+        $isOwner = $user->isApprovedOwner()
             && (int) $application->listing->owner_user_id === (int) $user->id;
 
-        abort_unless($isRenter || $isOwner, 403);
+        abort_unless($isRenter || $isOwner || ($allowAdmin && $user->isAdmin()), 403);
     }
 }

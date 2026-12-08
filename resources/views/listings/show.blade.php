@@ -8,7 +8,7 @@
 @php
     $user = auth()->user();
 
-    $isAdmin = $user && ($user->is_admin || $user->role === 'admin');
+    $isAdmin = $user && $user->isAdmin();
     $isOwner = $user && $user->role === 'owner';
     $isOwnListing = $isOwner && (int) $listing->owner_user_id === (int) $user->id;
 
@@ -137,6 +137,33 @@
                 @empty
                     <p class="note">No reviews have been added for this listing.</p>
                 @endforelse
+
+                @auth
+                    @if($canReview)
+                        <form class="review-form" method="POST" action="{{ route('reviews.store', $listing) }}">
+                            @csrf
+                            <h3>{{ $myReview ? 'Update your review' : 'Write a review' }}</h3>
+
+                            <div class="field">
+                                <label for="reviewRating">Rating</label>
+                                <select id="reviewRating" name="rating" required>
+                                    @for($i = 5; $i >= 1; $i--)
+                                        <option value="{{ $i }}" @selected((int) old('rating', $myReview->rating ?? 5) === $i)>{{ $i }} {{ $i === 1 ? 'star' : 'stars' }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="reviewBody">Your experience</label>
+                                <textarea id="reviewBody" name="body" rows="3" maxlength="1500" required>{{ old('body', $myReview->body ?? '') }}</textarea>
+                            </div>
+
+                            <button class="btn" type="submit">{{ $myReview ? 'Update review' : 'Post review' }}</button>
+                        </form>
+                    @elseif(auth()->user()->role === 'renter')
+                        <p class="note">You can write a review after the owner approves your application.</p>
+                    @endif
+                @endauth
             </section>
 
             <section class="panel">

@@ -12,8 +12,11 @@ class RentalApplicationController extends Controller
     public function store(Request $request, Listing $listing)
     {
         abort_unless($request->user()->role === 'renter', 403, 'Only renter accounts can apply.');
-        abort_unless(in_array($listing->municipality, ['San Pablo', 'Calauan', 'Los Baños', 'Bay'], true), 404);
-        abort_if($listing->slots < 1, 422, 'This property currently has no available slots.');
+        abort_unless($listing->isInCoverage(), 404);
+
+        if ($listing->slots < 1) {
+            return back()->withErrors(['application' => 'Sorry, this property has no available slots right now.']);
+        }
 
         $data = $request->validate([
             'full_name' => ['required', 'string', 'max:255'],
@@ -44,22 +47,72 @@ class RentalApplicationController extends Controller
         return view('renter.applications', compact('applications'));
     }
 
+    /** Renter withdraws a pending application or leaves an approved one; an approved slot is given back. */
+    public function cancel(Request $request, RentalApplication $application)
+    {
+        abort_unless($request->user()->role === 'renter', 403);
+        abort_unless((int) $application->user_id === (int) $request->user()->id, 403);
+
+        $cancelled = false;
+
+        DB::transaction(function () use ($application, &$cancelled) {
+            $locked = RentalApplication::whereKey($application->id)->lockForUpdate()->firstOrFail();
+
+            if (! in_array($locked->status, ['pending', 'approved'], true)) {
+                return;
+            }
+
+            if ($locked->status === 'approved') {
+                Listing::withTrashed()->whereKey($locked->listing_id)->lockForUpdate()->firstOrFail()->increment('slots');
+            }
+
+            $locked->status = 'cancelled';
+            $locked->save();
+            $cancelled = true;
+        });
+
+        return back()->with('status', $cancelled
+            ? 'Your application was cancelled.'
+            : 'This application can no longer be cancelled.');
+    }
+
     public function updateStatus(Request $request, RentalApplication $application)
     {
-        abort_unless($request->user()->role === 'owner', 403);
+        abort_unless($request->user()->isApprovedOwner(), 403);
         abort_unless((int) $application->listing->owner_user_id === (int) $request->user()->id, 403);
 
-        $data = $request->validate(['status' => ['required', 'in:approved,rejected']]);
+        $data = $request->validate(['status' => ['required', 'in:approved,rejected,vacated']]);
 
-        DB::transaction(function () use ($application, $data) {
+        $message = 'Application status updated.';
+
+        DB::transaction(function () use ($application, $data, &$message) {
             $locked = RentalApplication::whereKey($application->id)->lockForUpdate()->firstOrFail();
-            if ($locked->status !== 'pending') return;
+
+            // Tenant moved out: the slot becomes available again.
+            if ($data['status'] === 'vacated') {
+                if ($locked->status !== 'approved') {
+                    $message = 'Only approved applications can be marked as vacated.';
+                    return;
+                }
+
+                Listing::withTrashed()->whereKey($locked->listing_id)->lockForUpdate()->firstOrFail()->increment('slots');
+                $locked->status = 'vacated';
+                $locked->save();
+                $message = 'Marked as vacated. One slot is available again.';
+                return;
+            }
+
+            if ($locked->status !== 'pending') {
+                $message = 'This application was already handled.';
+                return;
+            }
 
             if ($data['status'] === 'approved') {
-                $listing = Listing::whereKey($locked->listing_id)->lockForUpdate()->firstOrFail();
+                $listing = Listing::withTrashed()->whereKey($locked->listing_id)->lockForUpdate()->firstOrFail();
                 if ($listing->slots < 1) {
                     $locked->status = 'rejected';
                     $locked->save();
+                    $message = 'No slots left, so the application was rejected.';
                     return;
                 }
                 $listing->decrement('slots');
@@ -69,6 +122,6 @@ class RentalApplicationController extends Controller
             $locked->save();
         });
 
-        return back()->with('status', 'Application status updated.');
+        return back()->with('status', $message);
     }
 }

@@ -7,11 +7,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Review extends Model
 {
-    protected $fillable = ['listing_id', 'name', 'rating', 'body'];
+    protected $fillable = ['listing_id', 'user_id', 'name', 'rating', 'body'];
 
     protected function casts(): array
     {
         return ['rating' => 'integer'];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function listing(): BelongsTo

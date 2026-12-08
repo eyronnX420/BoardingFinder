@@ -27,6 +27,7 @@
                         <th>Status</th>
                         <th>Submitted</th>
                         <th>Messages</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
 
@@ -34,9 +35,13 @@
                     @forelse($applications as $application)
                         <tr>
                             <td>
-                                <a class="link-more" href="{{ route('listings.show', $application->listing) }}">
-                                    {{ $application->listing->name }}
-                                </a>
+                                @if($application->listing->trashed())
+                                    {{ $application->listing->name }} <small class="table-subtext">(no longer listed)</small>
+                                @else
+                                    <a class="link-more" href="{{ route('listings.show', $application->listing) }}">
+                                        {{ $application->listing->name }}
+                                    </a>
+                                @endif
                             </td>
 
                             <td>{{ $application->listing->municipality }}</td>
@@ -59,10 +64,24 @@
                                     Message Landlord
                                 </a>
                             </td>
+
+                            <td>
+                                @if(in_array($application->status, ['pending', 'approved'], true))
+                                    <form method="POST" action="{{ route('renter.applications.cancel', $application) }}"
+                                          onsubmit="return confirm('Cancel this application?')">
+                                        @csrf @method('PATCH')
+                                        <button class="btn btn-small btn-outline" type="submit">
+                                            {{ $application->status === 'approved' ? 'Leave / cancel' : 'Cancel' }}
+                                        </button>
+                                    </form>
+                                @else
+                                    —
+                                @endif
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="table-empty">
+                            <td colspan="8" class="table-empty">
                                 You have not submitted any rental applications yet.
                             </td>
                         </tr>

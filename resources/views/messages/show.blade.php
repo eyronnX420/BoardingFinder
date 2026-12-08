@@ -151,7 +151,11 @@
             <p>Communicate about the rental application.</p>
         </div>
 
-        @if(auth()->user()->role === 'owner')
+        @if(auth()->user()->isAdmin())
+            <a href="{{ route('admin.applications.index') }}" class="btn btn-outline">
+                <i class="fa-solid fa-arrow-left"></i> Back to Applications
+            </a>
+        @elseif(auth()->user()->role === 'owner')
             <a href="{{ route('owner.messages.index') }}" class="btn btn-outline">
                 <i class="fa-solid fa-arrow-left"></i> Back to Inbox
             </a>
@@ -167,9 +171,9 @@
             <h2>{{ $application->listing->name ?? 'Boarding House' }}</h2>
             <p>
                 Application with
-                {{ auth()->user()->role === 'owner'
-                    ? ($application->applicant->name ?? 'Renter')
-                    : ($application->listing->owner_name ?? 'Landlord') }}
+                {{ auth()->user()->role === 'renter'
+                    ? ($application->listing->owner_name ?? 'Landlord')
+                    : ($application->applicant->name ?? 'Renter') }}
             </p>
             <p style="margin-top: 6px;">
                 Application status:
@@ -206,6 +210,9 @@
             @endforelse
         </div>
 
+        @if(auth()->user()->isAdmin())
+            <p class="note" style="padding:14px">Read-only view for moderation. Administrators cannot send messages here.</p>
+        @else
         <form class="message-form" method="POST" action="{{ route('messages.store', $application) }}">
             @csrf
 
@@ -229,6 +236,7 @@
                 <i class="fa-solid fa-paper-plane"></i> Send Message
             </button>
         </form>
+        @endif
     </div>
 </div>
 

@@ -364,3 +364,4 @@ body:has(.owner-workspace) .admin-page {
         padding-bottom: 12px;
     }
 }
+.application-status.cancelled{background:#e5e7eb;color:#374151}.application-status.vacated{background:#e0e7ff;color:#3730a3}.review-form{margin-top:16px;padding-top:14px;border-top:1px solid #e5e7eb}.review-form h3{margin:0 0 10px}

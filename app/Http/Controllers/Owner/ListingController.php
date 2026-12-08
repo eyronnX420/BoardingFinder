@@ -12,16 +12,16 @@ use Illuminate\Support\Str;
 
 class ListingController extends Controller
 {
-    private array $municipalities = ['San Pablo', 'Calauan', 'Los Baños', 'Bay'];
 
     public function create()
     {
-        return view('owner.listings.form', ['listing' => new Listing(['slots' => 1, 'rating' => 0]), 'municipalities' => $this->municipalities]);
+        return view('owner.listings.form', ['listing' => new Listing(['slots' => 1, 'rating' => 0]), 'municipalities' => \App\Models\Listing::MUNICIPALITIES]);
     }
 
     public function store(Request $request)
     {
         $data = $this->payload($request);
+        $data['rating'] = 0; // new listings start unrated
         $data['owner_user_id'] = $request->user()->id;
         $data['owner_name'] = $request->user()->name;
         $data['owner_phone'] = $request->user()->phone;
@@ -37,7 +37,7 @@ class ListingController extends Controller
         $this->authorizeOwner($request, $listing);
         $listing->load('images');
 
-        return view('owner.listings.form', ['listing' => $listing, 'municipalities' => $this->municipalities]);
+        return view('owner.listings.form', ['listing' => $listing, 'municipalities' => \App\Models\Listing::MUNICIPALITIES]);
     }
 
     public function update(Request $request, Listing $listing)
@@ -61,11 +61,9 @@ class ListingController extends Controller
     public function destroy(Request $request, Listing $listing)
     {
         $this->authorizeOwner($request, $listing);
-        foreach ($listing->images as $image) $this->deleteImage($image);
-        $listing->reviews()->delete();
-        $listing->delete();
+        $listing->archive();
 
-        return redirect()->route('owner.dashboard')->with('status', 'Your listing has been deleted.');
+        return redirect()->route('owner.dashboard')->with('status', 'Your listing was archived and is now hidden from the public. Pending applications were rejected.');
     }
 
     private function authorizeOwner(Request $request, Listing $listing): void
@@ -77,7 +75,7 @@ class ListingController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'municipality' => ['required', 'in:'.implode(',', $this->municipalities)],
+            'municipality' => ['required', 'in:'.implode(',', \App\Models\Listing::MUNICIPALITIES)],
             'barangay' => ['required', 'string', 'max:255'],
             'address' => ['required', 'string', 'max:255'],
             'price' => ['required', 'integer', 'min:0'],
@@ -101,7 +99,6 @@ class ListingController extends Controller
             'barangay' => $validated['barangay'],
             'lat' => $validated['lat'] ?? null,
             'lng' => $validated['lng'] ?? null,
-            'rating' => 0,
             'amenities' => $split($validated['amenities'] ?? null, '/,/'),
             'inclusions' => $split($validated['inclusions'] ?? null, '/,/'),
             'rules' => $split($validated['rules'] ?? null, '/\r\n|\r|\n/'),

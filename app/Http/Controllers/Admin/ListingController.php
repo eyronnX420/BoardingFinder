@@ -8,28 +8,16 @@ use App\Models\ListingImage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 
 class ListingController extends Controller
 {
-    public function create()
-    {
-        return view('admin.listings.form', ['listing' => new Listing(['rating' => 0, 'slots' => 1])]);
-    }
-
-    public function store(Request $request)
-    {
-        $listing = Listing::create($this->payload($request));
-        $this->storeImages($listing, $request);
-
-        return redirect()->route('admin.dashboard')->with('status', 'Boarding house listing added successfully.');
-    }
-
     public function edit(Listing $listing)
     {
         $listing->load('images');
 
-        return view('admin.listings.form', compact('listing'));
+        return view('admin.listings.form', ['listing' => $listing, 'municipalities' => Listing::MUNICIPALITIES]);
     }
 
     public function update(Request $request, Listing $listing)
@@ -53,26 +41,29 @@ class ListingController extends Controller
 
     public function destroy(Listing $listing)
     {
-        foreach ($listing->images as $image) {
-            $this->deleteImage($image);
-        }
+        $listing->archive();
 
-        $listing->reviews()->delete();
-        $listing->delete();
+        return redirect()->route('admin.dashboard')->with('status', 'Boarding house listing archived. You can restore it from the archived list.');
+    }
 
-        return redirect()->route('admin.dashboard')->with('status', 'Boarding house listing deleted.');
+    public function restore(int $id)
+    {
+        $listing = Listing::onlyTrashed()->findOrFail($id);
+        $listing->restore();
+
+        return redirect()->route('admin.dashboard')->with('status', 'Listing restored.');
     }
 
     private function payload(Request $request): array
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'location' => ['required', 'string', 'max:255'],
+            'municipality' => ['required', Rule::in(Listing::MUNICIPALITIES)],
+            'barangay' => ['required', 'string', 'max:255'],
             'address' => ['required', 'string', 'max:255'],
             'price' => ['required', 'integer', 'min:0'],
             'room_type' => ['required', 'string', 'max:255'],
             'slots' => ['required', 'integer', 'min:0'],
-            'rating' => ['nullable', 'numeric', 'min:0', 'max:5'],
             'description' => ['required', 'string', 'max:5000'],
             'owner_name' => ['required', 'string', 'max:255'],
             'owner_phone' => ['required', 'string', 'max:50'],
@@ -90,8 +81,9 @@ class ListingController extends Controller
             array_map('trim', preg_split($pattern, (string) $text) ?: [])
         ));
 
-        return Arr::except($validated, ['images', 'amenities', 'inclusions', 'rules', 'rating', 'lat', 'lng']) + [
-            'rating' => $validated['rating'] ?? 0,
+        return Arr::except($validated, ['images', 'amenities', 'inclusions', 'rules', 'lat', 'lng']) + [
+            // Keep `location` in sync with the municipality so filters and coverage stay correct.
+            'location' => $validated['municipality'].', Laguna',
             // Coordinates stay empty until the admin enters the correct property pin.
             'lat' => $validated['lat'] ?? null,
             'lng' => $validated['lng'] ?? null,

@@ -29,11 +29,45 @@
         </div>
     </div>
 
+    @if($pendingOwners->isNotEmpty())
+    <section class="panel" style="margin-bottom:20px">
+        <h2>Owner accounts waiting for approval ({{ $pendingOwners->count() }})</h2>
+        <p class="note">Owners can add listings only after you approve their account. Check the name and contact number first.</p>
+        <div class="table-scroll">
+            <table class="admin-table">
+                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Registered</th><th>Actions</th></tr></thead>
+                <tbody>
+                    @foreach($pendingOwners as $pending)
+                    <tr>
+                        <td><strong>{{ $pending->name }}</strong></td>
+                        <td>{{ $pending->email }}</td>
+                        <td>{{ $pending->phone }}</td>
+                        <td>{{ $pending->created_at?->format('M d, Y') }}</td>
+                        <td class="actions">
+                            <form class="inline" method="POST" action="{{ route('admin.owners.update', $pending) }}">
+                                @csrf @method('PATCH')
+                                <input type="hidden" name="status" value="approved">
+                                <button class="btn" type="submit">Approve</button>
+                            </form>
+                            <form class="inline" method="POST" action="{{ route('admin.owners.update', $pending) }}" onsubmit="return confirm('Reject this owner account?')">
+                                @csrf @method('PATCH')
+                                <input type="hidden" name="status" value="rejected">
+                                <button class="btn btn-outline" type="submit">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </section>
+    @endif
+
     <section class="panel">
         <form class="admin-bar" method="GET" action="{{ route('admin.dashboard') }}">
             <div>
                 <h2>Boarding house listings</h2>
-                <p class="note">Review, update, or remove property information and photos. Owners submit their own listings.</p>
+                <p class="note">Review, update, or archive property information and photos. Owners submit their own listings.</p>
             </div>
             <label class="sr-only" for="adminSearch">Search listings</label>
             <input id="adminSearch" class="admin-search" name="q" type="search" value="{{ request('q') }}" placeholder="Search name, area, or address...">
@@ -83,10 +117,10 @@
                                 <a class="icon-btn" href="{{ route('admin.listings.edit', $listing) }}" title="Edit listing" aria-label="Edit {{ $listing->name }}">
                                     <i class="fa-solid fa-pen"></i>
                                 </a>
-                                <form class="inline" method="POST" action="{{ route('admin.listings.destroy', $listing) }}" onsubmit="return confirm('Delete this boarding house listing? This cannot be undone.')">
+                                <form class="inline" method="POST" action="{{ route('admin.listings.destroy', $listing) }}" onsubmit="return confirm('Archive this listing? It will be hidden from the public and pending applications will be rejected.')">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="icon-btn danger" type="submit" title="Delete listing" aria-label="Delete {{ $listing->name }}">
+                                    <button class="icon-btn danger" type="submit" title="Archive listing" aria-label="Archive {{ $listing->name }}">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </form>
@@ -105,6 +139,33 @@
             {{ $listings->onEachSide(1)->links() }}
         </div>
     </section>
+
+    @if($archivedListings->isNotEmpty())
+    <section class="panel" style="margin-top:20px">
+        <h2>Archived listings ({{ $archivedListings->count() }})</h2>
+        <p class="note">Hidden from the public. Applications, messages, and reviews are kept.</p>
+        <div class="table-scroll">
+            <table class="admin-table">
+                <thead><tr><th>Boarding house</th><th>Location</th><th>Archived</th><th>Action</th></tr></thead>
+                <tbody>
+                    @foreach($archivedListings as $archived)
+                    <tr>
+                        <td><strong>{{ $archived->name }}</strong></td>
+                        <td>{{ $archived->municipality_name }}</td>
+                        <td>{{ $archived->deleted_at?->format('M d, Y') }}</td>
+                        <td class="actions">
+                            <form class="inline" method="POST" action="{{ route('admin.listings.restore', $archived->id) }}">
+                                @csrf @method('PATCH')
+                                <button class="btn btn-small" type="submit">Restore</button>
+                            </form>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </section>
+    @endif
 
     <p class="admin-disclaimer">
         <i class="fa-solid fa-circle-info"></i>

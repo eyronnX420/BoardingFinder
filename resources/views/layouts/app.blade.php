@@ -57,7 +57,7 @@
             @auth
 
                 {{-- ADMIN NAVIGATION --}}
-                @if(auth()->user()->is_admin || auth()->user()->role === 'admin')
+                @if(auth()->user()->isAdmin())
 
                     <li>
                         <a href="{{ route('admin.dashboard') }}"
@@ -67,8 +67,24 @@
                         </a>
                     </li>
 
+                    <li>
+                        <a href="{{ route('admin.applications.index') }}"
+                           class="{{ request()->routeIs('admin.applications.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-file-lines"></i>
+                            Applications
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('admin.users.index') }}"
+                           class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-users"></i>
+                            Users
+                        </a>
+                    </li>
+
                 {{-- LANDLORD NAVIGATION --}}
-                @elseif(auth()->user()->role === 'owner')
+                @elseif(auth()->user()->isApprovedOwner())
 
                     <li>
                         <a href="{{ route('owner.dashboard') }}"
@@ -85,6 +101,13 @@
                             Messages
                         </a>
                     </li>
+
+                {{-- OWNER WAITING FOR ADMIN APPROVAL --}}
+                @elseif(auth()->user()->isOwner())
+
+                    <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a></li>
+                    <li><a href="{{ route('listings.index') }}" class="{{ request()->routeIs('listings.*') ? 'active' : '' }}">Find a Boarding House</a></li>
+                    <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a></li>
 
                 {{-- RENTER NAVIGATION --}}
                 @else

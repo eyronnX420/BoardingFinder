@@ -9,3 +9,64 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.login-back-link {
+    margin-bottom: 24px;
+}
+
+.login-back-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.login-back-link a:hover {
+    color: #15803d;
+    gap: 13px;
+}
+
+/* Back to BoardingFinder inside login card */
+.login-back-link {
+    margin-bottom: 24px;
+}
+
+.login-back-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.login-back-link a:hover {
+    color: #15803d;
+    gap: 13px;
+}
+/* Back to BoardingFinder inside login card */
+.login-back-link {
+    margin-bottom: 24px;
+}
+
+.login-back-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.login-back-link a:hover {
+    color: #15803d;
+    gap: 13px;
+}

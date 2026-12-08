@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ListingController extends Controller
 {
-    private array $municipalities = ['San Pablo', 'Calauan', 'Los Baños', 'Bay'];
-
     public function index(Request $request)
     {
         $filters = $request->validate([
@@ -27,8 +25,7 @@ class ListingController extends Controller
             return back()->withErrors(['max' => 'Maximum price must be greater than or equal to minimum price.'])->withInput();
         }
 
-        $query = Listing::query();
-        $this->applyCoverage($query);
+        $query = Listing::query()->inCoverage();
 
         if (! empty($filters['q'])) {
             $search = trim($filters['q']);
@@ -41,7 +38,7 @@ class ListingController extends Controller
         }
 
         if (! empty($filters['location'])) {
-            $this->applyMunicipality($query, $filters['location']);
+            $query->inMunicipality($filters['location']);
         }
         if (! empty($filters['barangay'])) $query->where('barangay', $filters['barangay']);
         if (! empty($filters['room_type'])) $query->where('room_type', $filters['room_type']);
@@ -53,7 +50,7 @@ class ListingController extends Controller
             ->get(['id', 'name', 'municipality', 'location', 'barangay', 'price', 'lat', 'lng'])
             ->map(fn (Listing $listing) => [
                 'name' => $listing->name,
-                'location' => trim(($listing->barangay ? $listing->barangay . ', ' : '') . $this->displayMunicipality($listing)),
+                'location' => trim(($listing->barangay ? $listing->barangay . ', ' : '') . $listing->municipality_name),
                 'price' => $listing->price,
                 'lat' => $listing->lat,
                 'lng' => $listing->lng,
@@ -67,54 +64,32 @@ class ListingController extends Controller
             default => $query->orderByDesc('rating')->orderBy('price'),
         };
 
-        $barangayQuery = Listing::query();
-        $this->applyCoverage($barangayQuery);
-        if (! empty($filters['location'])) $this->applyMunicipality($barangayQuery, $filters['location']);
+        $barangayQuery = Listing::query()->inCoverage();
+        if (! empty($filters['location'])) $barangayQuery->inMunicipality($filters['location']);
 
         return view('listings.index', [
             'listings' => $query->with('images')->paginate(9)->withQueryString(),
-            'locations' => $this->municipalities,
+            'locations' => Listing::MUNICIPALITIES,
             'barangays' => $barangayQuery->whereNotNull('barangay')->where('barangay', '!=', '')
                 ->select('barangay')->distinct()->orderBy('barangay')->pluck('barangay'),
-            'roomTypes' => Listing::query()->whereIn('municipality', $this->municipalities)
-                ->orWhereIn('municipality', array_map(fn ($town) => $town . ', Laguna', $this->municipalities))
+            'roomTypes' => Listing::query()->inCoverage()
                 ->select('room_type')->distinct()->orderBy('room_type')->pluck('room_type'),
             'mapData' => $mapData,
         ]);
     }
 
-    private function applyCoverage(Builder $query): void
-    {
-        $legacyNames = array_map(fn ($town) => $town . ', Laguna', $this->municipalities);
-        $query->where(function (Builder $scope) use ($legacyNames) {
-            $scope->whereIn('municipality', $this->municipalities)
-                ->orWhereIn('municipality', $legacyNames)
-                ->orWhereIn('location', $legacyNames);
-        });
-    }
-
-    private function applyMunicipality(Builder $query, string $municipality): void
-    {
-        $legacy = $municipality . ', Laguna';
-        $query->where(function (Builder $scope) use ($municipality, $legacy) {
-            $scope->where('municipality', $municipality)
-                ->orWhere('municipality', $legacy)
-                ->orWhere('location', $legacy);
-        });
-    }
-
-    private function displayMunicipality(Listing $listing): string
-    {
-        $value = $listing->municipality ?: $listing->location;
-        return trim(str_replace(', Laguna', '', $value));
-    }
-
     public function show(Listing $listing)
     {
-        $allowed = $this->municipalities;
-        $municipality = trim(str_replace(', Laguna', '', $listing->municipality ?: $listing->location));
-        abort_unless(in_array($municipality, $allowed, true), 404);
+        abort_unless($listing->isInCoverage(), 404);
+
         $listing->load(['images', 'reviews' => fn ($query) => $query->latest()]);
-        return view('listings.show', compact('listing'));
+
+        // Only renters whose application was approved can review (see ReviewController).
+        $user = auth()->user();
+        $canReview = $user && $user->role === 'renter'
+            && $listing->applications()->where('user_id', $user->id)->whereIn('status', ['approved', 'vacated'])->exists();
+        $myReview = $canReview ? $listing->reviews->firstWhere('user_id', $user->id) : null;
+
+        return view('listings.show', compact('listing', 'canReview', 'myReview'));
     }
 }
