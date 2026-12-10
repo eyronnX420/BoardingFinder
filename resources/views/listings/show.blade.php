@@ -64,10 +64,14 @@
         </div>
 
         <span class="rating">
-            <i class="fa-solid fa-star"></i>
-            {{ number_format($listing->rating, 1) }}
-            <span class="note">({{ $listing->reviews->count() }} reviews)</span>
-        </span>
+    @if($listing->rating > 0)
+        <i class="fa-solid fa-star"></i>
+        {{ number_format($listing->rating, 1) }}
+        <span class="note">({{ $listing->reviews->count() }} {{ \Illuminate\Support\Str::plural('review', $listing->reviews->count()) }})</span>
+    @else
+        <span class="note">No reviews yet</span>
+    @endif
+</span>
     </div>
 
     <div class="detail-grid">

@@ -6,7 +6,7 @@
     <div class="container">
         <div class="section-heading">
             <div>
-                <span class="eyebrow">LANDLORD CENTER</span>
+                <span class="eyebrow">OWNER WORKSPACE</span>
                 <h1>Messages Inbox</h1>
                 <p>View rental applications and conversations from interested renters.</p>
             </div>
@@ -42,9 +42,9 @@
                                     </td>
                                     <td>{{ $application->listing->name ?? 'Property' }}</td>
                                     <td>
-                                        <span class="status-badge">
-                                            {{ ucfirst($application->status ?? 'pending') }}
-                                        </span>
+<span class="application-status {{ $application->status ?? 'pending' }}">
+    {{ ucfirst($application->status ?? 'pending') }}
+</span>
                                     </td>
                                     <td>
                                         {{ $application->messages_count }}

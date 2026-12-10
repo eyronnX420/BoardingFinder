@@ -241,8 +241,8 @@
             <div>
                 <h4>Contact</h4>
                 <ul>
-                    <li><i class="fa-solid fa-envelope"></i> hello@boardingfinder.example</li>
-                    <li><i class="fa-solid fa-phone"></i> 0917 000 0000</li>
+                    <li><i class="fa-solid fa-envelope"></i>boardingfinder.noprepl@gmail.com</li>
+                    <li><i class="fa-solid fa-phone"></i> 09932411324</li>
                     <li><i class="fa-solid fa-location-dot"></i> Laguna, Philippines</li>
                 </ul>
             </div>

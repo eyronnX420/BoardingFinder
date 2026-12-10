@@ -16,27 +16,60 @@
 <form method="POST" action="{{ route('login') }}" class="auth-form">
     @csrf
 
-    <div class="field">
-        <label for="account_type">Account type</label>
+    
+<div class="field role-field">
+    <label>Account type</label>
 
-        <div class="auth-input">
-            <i class="fa-solid fa-users"></i>
+    <div class="role-picker" role="radiogroup" aria-label="Account type">
 
-            <select id="account_type" name="account_type" required>
-                <option value="renter" @selected(old('account_type', 'renter') === 'renter')>
-                    Renter / Student
-                </option>
+        <label class="role-option">
+            <input
+                type="radio"
+                name="account_type"
+                value="renter"
+                @checked(old('account_type', 'renter') === 'renter')
+                required
+            >
+            <span class="role-card">
+                <i class="fa-solid fa-user-graduate"></i>
+                <strong>Renter</strong>
+                <small>Student</small>
+            </span>
+        </label>
 
-                <option value="owner" @selected(old('account_type') === 'owner')>
-                    Landlord
-                </option>
+        <label class="role-option">
+            <input
+                type="radio"
+                name="account_type"
+                value="owner"
+                @checked(old('account_type') === 'owner')
+                required
+            >
+            <span class="role-card">
+                <i class="fa-solid fa-house"></i>
+                <strong>Landlord</strong>
+                <small>Property owner</small>
+            </span>
+        </label>
 
-                <option value="admin" @selected(old('account_type') === 'admin')>
-                    Administrator
-                </option>
-            </select>
-        </div>
+        <label class="role-option">
+            <input
+                type="radio"
+                name="account_type"
+                value="admin"
+                @checked(old('account_type') === 'admin')
+                required
+            >
+            <span class="role-card">
+                <i class="fa-solid fa-user-shield"></i>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </span>
+        </label>
+
     </div>
+</div>
+
 
     <div class="field">
         <label for="email">Email address</label>

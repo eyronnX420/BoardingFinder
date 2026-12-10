@@ -70,3 +70,110 @@
     color: #15803d;
     gap: 13px;
 }
+
+
+/* Role Selector */
+
+.auth-form .role-picker {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100%;
+}
+
+.auth-form .role-option {
+    position: relative;
+    display: block !important;
+    width: 100%;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+.auth-form .role-option input {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    z-index: 2;
+    cursor: pointer;
+    appearance: none;
+}
+
+.auth-form .role-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 112px;
+    padding: 13px 5px;
+    border: 1.5px solid #dce5e3;
+    border-radius: 12px;
+    background: #fff;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    text-align: center;
+    transition: all .2s ease;
+}
+
+.auth-form .role-card i {
+    font-size: 1.4rem;
+    color: #71817e;
+}
+
+.auth-form .role-card strong {
+    font-size: .85rem;
+    color: #263b39;
+}
+
+.auth-form .role-card small {
+    font-size: .68rem;
+    font-weight: 400;
+    color: #84918e;
+}
+
+.auth-form .role-option:hover .role-card {
+    border-color: #4f8f8b;
+    background: #f7fbfa;
+    transform: translateY(-2px);
+}
+
+.auth-form .role-option:has(input:checked) .role-card {
+    border-color: #39877e;
+    background: #edf7f4;
+    box-shadow: 0 0 0 2px rgba(57,135,126,.12);
+}
+
+.auth-form .role-option:has(input:checked) .role-card i,
+.auth-form .role-option:has(input:checked) .role-card strong {
+    color: #39877e;
+}
+
+.auth-form .role-option input:focus-visible + .role-card {
+    outline: 3px solid rgba(79,143,139,.4);
+    outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+    .auth-form .role-picker {
+        gap: 6px !important;
+    }
+
+    .auth-form .role-card {
+        min-height: 100px;
+        padding: 10px 3px;
+    }
+
+    .auth-form .role-card strong {
+        font-size: .76rem;
+    }
+
+    .auth-form .role-card small {
+        font-size: .62rem;
+    }
+}

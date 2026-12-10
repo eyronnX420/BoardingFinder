@@ -35,7 +35,13 @@
                             <td><strong>{{ $account->name }}</strong><small class="table-subtext">{{ $account->phone }}</small></td>
                             <td>{{ $account->email }}</td>
                             <td>{{ ucfirst($account->role) }}</td>
-                            <td>{{ $account->isOwner() ? ucfirst($account->owner_status ?? 'pending') : '—' }}</td>
+                            <td>
+    @if($account->isOwner())
+        <span class="application-status {{ $account->owner_status ?? 'pending' }}">{{ ucfirst($account->owner_status ?? 'pending') }}</span>
+    @else
+        —
+    @endif
+</td>
                             <td>{{ $account->created_at?->format('M d, Y') }}</td>
                             <td>
                                 @if($account->isDisabled())

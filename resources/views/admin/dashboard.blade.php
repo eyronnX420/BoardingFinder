@@ -107,8 +107,12 @@
                                 @endif
                             </td>
                             <td>
-                                <i class="fa-solid fa-star star-icon"></i>
-                                {{ number_format($listing->rating, 1) }}
+                                @if($listing->rating > 0)
+    <i class="fa-solid fa-star star-icon"></i>
+    {{ number_format($listing->rating, 1) }}
+@else
+    <span class="rating-new">No reviews yet</span>
+@endif
                             </td>
                             <td class="actions">
                                 <a class="icon-btn" href="{{ route('listings.show', $listing) }}" target="_blank" rel="noopener noreferrer" title="View public listing" aria-label="View {{ $listing->name }}">
@@ -121,7 +125,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button class="icon-btn danger" type="submit" title="Archive listing" aria-label="Archive {{ $listing->name }}">
-                                        <i class="fa-solid fa-trash"></i>
+                                        <i class="fa-solid fa-box-archive"></i>
                                     </button>
                                 </form>
                             </td>

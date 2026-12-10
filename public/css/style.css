@@ -365,3 +365,167 @@ body:has(.owner-workspace) .admin-page {
     }
 }
 .application-status.cancelled{background:#e5e7eb;color:#374151}.application-status.vacated{background:#e0e7ff;color:#3730a3}.review-form{margin-top:16px;padding-top:14px;border-top:1px solid #e5e7eb}.review-form h3{margin:0 0 10px}
+
+/* BoardingFinder - Account Type Cards */
+.auth-form .role-picker {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100%;
+}
+
+.auth-form .role-option {
+    display: block !important;
+    position: relative;
+    width: 100%;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+.auth-form .role-option input {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    inset: 0;
+    z-index: 2;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.auth-form .role-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 112px;
+    padding: 14px 5px;
+    border: 1.5px solid #dce5e3;
+    border-radius: 12px;
+    background: #fff;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    transition: .2s ease;
+}
+
+.auth-form .role-card i {
+    font-size: 1.4rem;
+    color: #71817e;
+}
+
+.auth-form .role-card strong {
+    font-size: .85rem;
+    color: #263b39;
+}
+
+.auth-form .role-card small {
+    font-size: .68rem;
+    color: #84918e;
+    font-weight: 400;
+}
+
+.auth-form .role-option:hover .role-card {
+    border-color: #4f8f8b;
+    background: #f7fbfa;
+    transform: translateY(-2px);
+}
+
+.auth-form .role-option:has(input:checked) .role-card {
+    border-color: #39877e;
+    background: #edf7f4;
+    box-shadow: 0 0 0 2px rgba(57,135,126,.12);
+}
+
+.auth-form .role-option:has(input:checked) .role-card i,
+.auth-form .role-option:has(input:checked) .role-card strong {
+    color: #39877e;
+}
+
+@media(max-width:420px) {
+    .auth-form .role-picker {
+        gap: 6px !important;
+    }
+
+    .auth-form .role-card {
+        min-height: 100px;
+        padding: 10px 3px;
+    }
+
+    .auth-form .role-card strong {
+        font-size: .76rem;
+    }
+
+    .auth-form .role-card small {
+        font-size: .62rem;
+    }
+}
+
+/* Compact Account Type Cards */
+.auth-form .role-picker {
+    gap: 8px !important;
+}
+
+.auth-form .role-card {
+    min-height: 82px;
+    padding: 9px 5px;
+    gap: 4px;
+    border-radius: 10px;
+}
+
+.auth-form .role-card i {
+    font-size: 1.1rem;
+}
+
+.auth-form .role-card strong {
+    font-size: .76rem;
+}
+
+.auth-form .role-card small {
+    font-size: .62rem;
+}
+/* ===== UI polish (batch 1) ===== */
+
+/* Footer always stays at the bottom of the page */
+/* (only pages that have a footer; the login and register pages are not affected) */
+body:has(>.footer){min-height:100vh;display:flex;flex-direction:column}
+body:has(>.footer)>*{width:100%;flex-shrink:0}
+body:has(>.footer)>.footer{margin-top:auto}
+main.container{margin-bottom:40px}
+
+/* Footer contact list: icon and text stay on one line */
+.footer li{display:flex;gap:10px;align-items:flex-start;overflow-wrap:anywhere}
+.footer li i{flex:none;width:16px;margin-top:5px;text-align:center;color:#8fc1bd}
+
+/* Listings filters: even grid, no cut-off text */
+.filters .field label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filters select,.filters input{width:100%;min-width:0;text-overflow:ellipsis}
+@media(min-width:1101px){
+  .filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .filter-search{grid-column:span 2}
+  .filter-actions{grid-column:span 3}
+}
+
+/* Admin search bars: same height for input, select and button */
+.admin-search{min-width:280px;height:44px}
+.admin-bar select{height:44px;min-width:150px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font:.95rem 'Inter',sans-serif}
+.admin-bar .btn{display:inline-flex;align-items:center;height:44px;padding-top:0;padding-bottom:0}
+
+/* Rating label when there are no reviews yet */
+.rating-new{display:inline-block;background:#eef0f3;color:var(--muted);font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:20px}
+
+/* Owner messages page (these classes had no styles) */
+.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.section-heading h1{font-size:2rem;margin-bottom:4px}
+.section-heading p{color:var(--muted)}
+.dashboard-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.empty-state{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty-state i{display:block;font-size:2.6rem;color:var(--teal);margin-bottom:14px}
+.empty-state h3{font-size:1.3rem;margin-bottom:6px}
+.empty-state p{max-width:420px;margin:0 auto}
+.table-responsive{overflow-x:auto}
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:left;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+.table td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pagination-wrapper{margin-top:16px}
